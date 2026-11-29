@@ -220,14 +220,14 @@ async function checkUpdate(feedUrl, currentVersion) {
       // 坑：gh-proxy 会丢弃 ?t= 查询参数，导致拿到被缓存的旧内容。
       //     所以这里逐个检查 ageH，拿到过期数据就继续试下一个源。
       const lsCandidates = [
-        // ① GitHub API（不缓存，最可靠）
-        `https://api.github.com/repos/${u2}/${r2}/contents/local-server.json?ref=main&t=${Date.now()}`,
-        // ② jsdelivr（有缓存但通常 12 小时内）
+        // ① jsdelivr（实测 0.3~1s 最快）
         `https://fastly.jsdelivr.net/gh/${u2}/${r2}@main/local-server.json?t=${Date.now()}`,
-        // ③ 镜像
+        // ② gh-proxy
         'https://gh-proxy.com/' + lsUrl,
-        // ④ raw 直连
+        // ③ raw 直连
         lsUrl,
+        // ④ GitHub API（国内常不通，8s 超时，放最后兜底）
+        `https://api.github.com/repos/${u2}/${r2}/contents/local-server.json?ref=main&t=${Date.now()}`,
       ];
 
       for (const cand of lsCandidates) {

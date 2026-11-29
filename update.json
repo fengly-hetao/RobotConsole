@@ -1,6 +1,6 @@
 {
-  "version": "1.9.20",
-  "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/RobotConsole-Setup-1.9.20.exe",
+  "version": "1.9.21",
+  "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/RobotConsole-Setup-1.9.21.exe",
   "downloadPage": "https://github.com/fengly-hetao/RobotConsole/releases",
   "extraDownloadPages": [
     {
@@ -11,125 +11,133 @@
   "patch": [
     {
       "from": "1.9.5",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.5-to-1.9.20.zip",
-      "size": 238893,
-      "sha256": "75b417ecc851f347eaf3af89db5ac2b5ea1354e332967e8d3b71582927cd70f8",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.5-to-1.9.21.zip",
+      "size": 238894,
+      "sha256": "24db88bd2503dc376ea3f55a3a67ac4f3b21b3def7472503a06a0c36443933b0",
       "deleted": []
     },
     {
       "from": "1.9.6",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.6-to-1.9.20.zip",
-      "size": 213183,
-      "sha256": "7975fd2855b700b9e6082baecdcae398db6327fc716514a8d4aea259b5907d7f",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.6-to-1.9.21.zip",
+      "size": 213184,
+      "sha256": "f9e2721da0271141a6d44410b72834cace8336494d32b2469e950d867b46eedb",
       "deleted": []
     },
     {
       "from": "1.9.7",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.7-to-1.9.20.zip",
-      "size": 219675,
-      "sha256": "f10c5217e7868a40360ccb8fee833ec615fb4b4de96a91940830502c11849a30",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.7-to-1.9.21.zip",
+      "size": 219676,
+      "sha256": "ed2e888b888264d37da9524f2e3e114890ca2ad92d9a8403829d81432da2d767",
       "deleted": []
     },
     {
       "from": "1.9.8",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.8-to-1.9.20.zip",
-      "size": 243622,
-      "sha256": "1a8a9c178005390634c5ff8ebd1c74ed78d0da7a95d28fcb7df3216f499fc156",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.8-to-1.9.21.zip",
+      "size": 243623,
+      "sha256": "b684d9f8da51af3b3e0e07b202000e4c4bc4e5702fc1bbd31d65cd7beab5f51b",
       "deleted": []
     },
     {
       "from": "1.9.9",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.9-to-1.9.20.zip",
-      "size": 180641,
-      "sha256": "fd876e67c674c4a7993e18e3567e4d4419880a590950b7d2600e5b29b37b1b91",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.9-to-1.9.21.zip",
+      "size": 180642,
+      "sha256": "8f86a5564d78f584e62446598a0c0e961366e8aa15e0941e0ca3942af40730a0",
       "deleted": []
     },
     {
       "from": "1.9.10",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.10-to-1.9.20.zip",
-      "size": 174934,
-      "sha256": "6606cc810ca29accbfaafcdec4325f02810a1f6fbdaf9f409309c4ebdcbbbfaf",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.10-to-1.9.21.zip",
+      "size": 174935,
+      "sha256": "75b5bae80363103269406bb9c768745e454ea4e74415f36239f905877fde09ac",
       "deleted": []
     },
     {
       "from": "1.9.11",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.11-to-1.9.20.zip",
-      "size": 170039,
-      "sha256": "e822560ed78d8dd4cefb8eec0119f8b743fce3f34576b88566795919603ba5cb",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.11-to-1.9.21.zip",
+      "size": 170040,
+      "sha256": "9174f40546b4a2f52422c353974d63d931b113487710d5e13f467b8196bd49c4",
       "deleted": []
     },
     {
       "from": "1.9.12",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.12-to-1.9.20.zip",
-      "size": 170039,
-      "sha256": "e822560ed78d8dd4cefb8eec0119f8b743fce3f34576b88566795919603ba5cb",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.12-to-1.9.21.zip",
+      "size": 170040,
+      "sha256": "9174f40546b4a2f52422c353974d63d931b113487710d5e13f467b8196bd49c4",
       "deleted": []
     },
     {
       "from": "1.9.13",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.13-to-1.9.20.zip",
-      "size": 167400,
-      "sha256": "d7ef4f61a9cb77ab5fd214c8b4669a7899766cd0ee00d2b0fce79776baa8713b",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.13-to-1.9.21.zip",
+      "size": 167401,
+      "sha256": "64012bd61dc9f82426447eceb9bae5644b040f36c19ac2b12836b62b186e1ea5",
       "deleted": []
     },
     {
       "from": "1.9.14",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.14-to-1.9.20.zip",
-      "size": 167400,
-      "sha256": "d7ef4f61a9cb77ab5fd214c8b4669a7899766cd0ee00d2b0fce79776baa8713b",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.14-to-1.9.21.zip",
+      "size": 167401,
+      "sha256": "64012bd61dc9f82426447eceb9bae5644b040f36c19ac2b12836b62b186e1ea5",
       "deleted": []
     },
     {
       "from": "1.9.15",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.15-to-1.9.20.zip",
-      "size": 167400,
-      "sha256": "d7ef4f61a9cb77ab5fd214c8b4669a7899766cd0ee00d2b0fce79776baa8713b",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.15-to-1.9.21.zip",
+      "size": 167401,
+      "sha256": "64012bd61dc9f82426447eceb9bae5644b040f36c19ac2b12836b62b186e1ea5",
       "deleted": []
     },
     {
       "from": "1.9.16",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.16-to-1.9.20.zip",
-      "size": 167400,
-      "sha256": "d7ef4f61a9cb77ab5fd214c8b4669a7899766cd0ee00d2b0fce79776baa8713b",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.16-to-1.9.21.zip",
+      "size": 167401,
+      "sha256": "64012bd61dc9f82426447eceb9bae5644b040f36c19ac2b12836b62b186e1ea5",
       "deleted": []
     },
     {
       "from": "1.9.17",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.17-to-1.9.20.zip",
-      "size": 105532,
-      "sha256": "4a776065663752d7ca2658a44d512c3a451d8ef88ead852b228cdc0680a4e7cc",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.17-to-1.9.21.zip",
+      "size": 105533,
+      "sha256": "c1a109087fe8330c28ee6635e225b58ca05a75cdf31c9178dc201b62a228939c",
       "deleted": []
     },
     {
       "from": "1.9.18",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.18-to-1.9.20.zip",
-      "size": 105532,
-      "sha256": "4a776065663752d7ca2658a44d512c3a451d8ef88ead852b228cdc0680a4e7cc",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.18-to-1.9.21.zip",
+      "size": 105533,
+      "sha256": "c1a109087fe8330c28ee6635e225b58ca05a75cdf31c9178dc201b62a228939c",
       "deleted": []
     },
     {
       "from": "1.9.19",
-      "to": "1.9.20",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.20/patch-1.9.19-to-1.9.20.zip",
-      "size": 105532,
-      "sha256": "4a776065663752d7ca2658a44d512c3a451d8ef88ead852b228cdc0680a4e7cc",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.19-to-1.9.21.zip",
+      "size": 105533,
+      "sha256": "c1a109087fe8330c28ee6635e225b58ca05a75cdf31c9178dc201b62a228939c",
+      "deleted": []
+    },
+    {
+      "from": "1.9.20",
+      "to": "1.9.21",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.21/patch-1.9.20-to-1.9.21.zip",
+      "size": 11193,
+      "sha256": "a90e95cdab541d0999a6854c2d6848ee0ca8b8605be1bf12c0ffb924ccc55f68",
       "deleted": []
     }
   ],
-  "notes": "v1.9.20\n\n【新增】本地 CDN 加速支持\n· 程序会读取 local-server.json 里的自建服务器地址\n· 下载前先测速，达到 10 MB/s 才用，否则走 gh-proxy 镜像\n· 服务器不可用时自动回退，不影响更新\n· 支持 HTTP Range 断点续传\n\n【累积修复】\n· 1.9.19 — 检查更新显示旧版本（镜像缓存问题）\n· 1.9.18 — 进度条不显示、下载完没反馈、自动重启失败、下载卡住 30 分钟\n· 1.9.17 — 新增歌词接龙（490 首热门歌 + 1882 句热门歌词 + 群聊惯用语）\n· 1.9.16 — @ 后回复边收边发（首响 1.6s → 0.5s）\n· 1.9.15 — 真人说话模式（设置页可切换）\n· 1.9.14 — AI 发送输入框卡死、更新不再静默重装\n· 1.9.13 — 配置自动补全（老用户 updateUrl 为空的问题）\n· 1.9.12 — 检查失败显示具体原因\n· 1.9.11 — 界面白屏（端口撞浏览器黑名单）\n\n补丁：1.9.5 ~ 1.9.19 全部提供（103~238 KB）",
+  "notes": "v1.9.21\n\n【优化】检查更新速度提升 10 倍\n· 之前要 11 秒（先试 api.github.com，国内超时 8 秒）\n· 现在 0.5~1.2 秒（jsdelivr 优先）\n\n【继承 1.9.20】本地 CDN 加速支持\n· 程序会读取 local-server.json 里的自建服务器地址\n· 下载前先测速，达到 10 MB/s 才用，否则走 gh-proxy\n· 服务器不可用时自动回退\n· 支持 HTTP Range 断点续传\n\n【累积修复】\n· 检查更新显示旧版本（镜像缓存）\n· 进度条不显示、下载完没反馈\n· 自动重启失败（单实例锁 + 中文路径）\n· 下载卡住 30 分钟 → 8 秒检测换源\n· 歌词接龙（490 首热门歌 + 1882 句热门歌词 + 群聊惯用语）\n· @ 后回复边收边发（首响 1.6s → 0.5s）\n· 真人说话模式（设置页可切换）\n· AI 发送输入框卡死\n· 配置自动补全\n· 界面白屏（端口撞浏览器黑名单）\n\n补丁：1.9.5 ~ 1.9.20 全部提供（10.9~238 KB）",
   "force": false
 }
