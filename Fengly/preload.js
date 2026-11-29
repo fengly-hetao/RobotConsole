@@ -78,7 +78,7 @@ contextBridge.exposeInMainWorld('api', {
   generatePersona: (input) => invoke('ai:generatePersona', input),
   gamesList: () => invoke('games:list'),
   checkUpdate: () => invoke('update:check'),
-  downloadUpdate: (url) => invoke('update:download', url),
+  downloadUpdate: (url, localBase) => invoke('update:download', url, localBase),
   openUpdatePage: (url) => invoke('update:openPage', url),
   runUpdateInstaller: (setupPath) => invoke('update:runInstaller', setupPath),
   backupList: () => invoke('backup:list'),

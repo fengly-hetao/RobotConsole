@@ -415,7 +415,7 @@ function bootstrap() {
       }
     }
     if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('update:status', { checking: false, manual, hasUpdate: !!(info && info.hasUpdate), latest: info && info.latest, url: info && info.url, notes: info && info.notes, error: info && info.error, disabled: info && info.disabled, current: currentAppVersion(), source });
+      mainWindow.webContents.send('update:status', { checking: false, manual, hasUpdate: !!(info && info.hasUpdate), latest: info && info.latest, url: info && info.url, notes: info && info.notes, error: info && info.error, localBase: info && info.localBase, disabled: info && info.disabled, current: currentAppVersion(), source });
     }
     return { hasUpdate: !!(info && info.hasUpdate), latest: info && info.latest, url: info && info.url, notes: info && info.notes, error: info && info.error, current: currentAppVersion(), source };
   }
@@ -1044,12 +1044,13 @@ function bootstrap() {
       return runUpdateCheck(true);
     });
     // ---------- 更新下载 + 安装 ----------
-    ipcMain.handle('update:download', async (e, dlUrl) => {
+    ipcMain.handle('update:download', async (e, dlUrl, localBase) => {
       const send = (p) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('update:progress', p); };
       try {
         const dlDir = path.join(app.getPath('temp'), 'RobotConsole-update');
         fs.mkdirSync(dlDir, { recursive: true });
         send({ stage: 'download', percent: 0, text: '正在下载更新包…' });
+        if (localBase) send({ stage: 'download', percent: 0, text: '正在从本地加速服务器下载…' });
         const r = await updater.downloadUpdate(dlUrl, dlDir, (received, total) => {
           if (total && total > 0) {
             const pct = Math.min(99, Math.round((received / total) * 100));
@@ -1057,7 +1058,7 @@ function bootstrap() {
           } else {
             send({ stage: 'download', percent: 50, text: '正在下载更新包… ' + (received / 1048576).toFixed(1) + ' MB' });
           }
-        });
+        }, localBase);
         send({ stage: 'download', percent: 100, text: '下载完成（' + (r.size / 1048576).toFixed(1) + ' MB）' });
         let setupPath = r.path;
         // 如果是 zip，自动解压出 exe

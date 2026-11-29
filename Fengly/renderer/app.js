@@ -147,7 +147,7 @@ async function handleUpdateDownload(st, btn, hasPatch) {
   try {
     if (btn) btn.textContent = '⏳ 下载中…';
     setStatus(0, '正在下载完整安装包（约 577 MB）…');
-    const r = await bridge.downloadUpdate(st.url);
+    const r = await bridge.downloadUpdate(st.url, st.localBase);
 
     if (r && r.ok) {
       if (r.needManualInstall) {
@@ -1242,7 +1242,7 @@ function initRcUpdateCheck() {
       dlBtn.textContent = '下载中…';
       if (prog) prog.style.display = '';
       try {
-        await bridge.downloadUpdate(url);
+        await bridge.downloadUpdate(url, (state.updateInfo && state.updateInfo.localBase) || '');
       } catch (e) {
         if (progText) progText.textContent = '下载失败：' + e.message;
       }

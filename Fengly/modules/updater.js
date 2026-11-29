@@ -207,7 +207,73 @@ async function checkUpdate(feedUrl, currentVersion) {
     }
   } catch (e) { patch = null; }
 
-  return { hasUpdate, latest, url: dlUrl, notes, force, raw: data, feedUrl: got.url, patch };
+  // ★ 本地 CDN 地址：从同仓库的 local-server.json 读（由 tunnel.py 自动维护）
+  //   读到就用它做第一下载源；读不到/过期就不影响正常流程。
+  let localBase = '';
+  try {
+    const ghRepo2 = String(feedUrl || '').match(/github\.com\/([^\/\?#]+)\/([^\/\?#]+)/i);
+    if (ghRepo2) {
+      const u2 = ghRepo2[1], r2 = ghRepo2[2].replace(/\.git$/i, '');
+      const lsUrl = `https://raw.githubusercontent.com/${u2}/${r2}/main/local-server.json?t=${Date.now()}`;
+
+      // 依次尝试多个来源，任何一个拿到「非过期」数据就停。
+      // 坑：gh-proxy 会丢弃 ?t= 查询参数，导致拿到被缓存的旧内容。
+      //     所以这里逐个检查 ageH，拿到过期数据就继续试下一个源。
+      const lsCandidates = [
+        // ① GitHub API（不缓存，最可靠）
+        `https://api.github.com/repos/${u2}/${r2}/contents/local-server.json?ref=main&t=${Date.now()}`,
+        // ② jsdelivr（有缓存但通常 12 小时内）
+        `https://fastly.jsdelivr.net/gh/${u2}/${r2}@main/local-server.json?t=${Date.now()}`,
+        // ③ 镜像
+        'https://gh-proxy.com/' + lsUrl,
+        // ④ raw 直连
+        lsUrl,
+      ];
+
+      for (const cand of lsCandidates) {
+        try {
+          let text = '';
+          if (cand.indexOf('api.github.com') >= 0) {
+            // GitHub API 返回 base64 编码的 content
+            const r = await fetch(cand, {
+              headers: { 'Accept': 'application/vnd.github.raw', 'User-Agent': 'RobotConsole' },
+            });
+            if (!r.ok) continue;
+            text = await r.text();
+          } else {
+            const r = await fetch(cand, { headers: { 'User-Agent': 'RobotConsole' } });
+            if (!r.ok) continue;
+            text = await r.text();
+          }
+
+          const ls = JSON.parse(text);
+          const url = String(ls.url || '');
+          const updated = Number(ls.updated || 0);
+          const ageH = updated ? (Date.now() / 1000 - updated) / 3600 : 999;
+
+          if (!/^https?:\/\//i.test(url)) continue;
+
+          if (ageH < 168) {   // 7 天内算新鲜
+            localBase = url;
+            console.log('[update] 本地 CDN 可用: ' + url + '（' + ageH.toFixed(1) + ' 小时前更新，来源 ' + cand.substring(0, 40) + '…）');
+            break;
+          } else {
+            console.log('[update] 来源取到的本地 CDN 已过期（' + ageH.toFixed(0) + ' 小时），换下一个源');
+          }
+        } catch (e) {
+          // 单个源失败不影响，继续下一个
+        }
+      }
+
+      if (!localBase) {
+        console.log('[update] 未找到可用的本地 CDN 地址，全部走 GitHub 镜像');
+      }
+    }
+  } catch (e) {
+    console.log('[update] 本地 CDN 读取失败（不影响更新）: ' + (e && e.message));
+  }
+
+  return { hasUpdate, latest, url: dlUrl, notes, force, raw: data, feedUrl: got.url, patch, localBase };
 }
 
 // 下载更新包到指定目录，返回本地路径
@@ -215,28 +281,90 @@ async function checkUpdate(feedUrl, currentVersion) {
 // 所以开了代理/节点的用户下载也能通。
   // ★ 下载地址多源：GitHub Release 直连在国内常被墙，这里按顺序试镜像。
   //   update.json 里只要写 GitHub 原始地址即可，程序自动套镜像。
-  function buildDownloadTargets(dlUrl) {
+  // 把 GitHub Release 地址转换成「本地服务器」的相对路径。
+  // 例：
+  //   https://github.com/u/r/releases/download/v1.9.19/RobotConsole-Setup-1.9.19.exe
+  //   → https://<local>/1.9.19/RobotConsole-Setup-1.9.19.exe
+  function toLocalPath(dlUrl) {
+    const m = String(dlUrl || '').match(/\/releases\/download\/(v?[\d.]+)\/([^\/\?#]+)/i);
+    if (!m) return '';
+    const ver = m[1].replace(/^v/i, '');
+    const file = m[2];
+    return ver + '/' + file;
+  }
+
+  // ★ 本地 CDN 测速：下载前先探一下速度。
+  //   背景：cloudflared 免费隧道实测 400 KB/s ~ 3 MB/s，而 gh-proxy 能到 9.8 MB/s。
+  //   如果不测就直接用本地 CDN，用户会卡在慢服务器上。
+  //   做法：请求 /speed?mb=1，量 2 秒内收了多少，低于阈值就跳过。
+  //   阈值 10 MB/s：比 gh-proxy 快才用自己服务器，否则一律走镜像。
+  async function probeLocalSpeed(base, minKBps) {
+    const testUrl = base.replace(/\/+$/, '') + '/speed?mb=1&t=' + Date.now();
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const t0 = Date.now();
+      const res = await fetch(testUrl, { signal: ctrl.signal, headers: { 'User-Agent': 'RobotConsole' } });
+      clearTimeout(timer);
+      if (!res.ok || !res.body) return { ok: false, reason: 'HTTP ' + res.status };
+
+      const reader = res.body.getReader();
+      let got = 0;
+      const stopAt = t0 + 2000;         // 只测 2 秒
+      for (;;) {
+        if (Date.now() > stopAt) {
+          try { reader.cancel(); } catch (e) {}
+          break;
+        }
+        const { done, value } = await reader.read();
+        if (done) break;
+        got += value.length;
+        if (got >= 2 * 1024 * 1024) {   // 收到 2MB 就够判断了
+          try { reader.cancel(); } catch (e) {}
+          break;
+        }
+      }
+      const dt = Math.max(0.2, (Date.now() - t0) / 1000);
+      const kbps = (got / 1024) / dt;
+      const ok = kbps >= minKBps;
+      console.log('[download] 本地 CDN 测速: ' + Math.round(kbps) + ' KB/s（阈值 ' + minKBps + '）→ ' +
+        (ok ? '使用' : '太慢，跳过'));
+      return { ok, kbps };
+    } catch (e) {
+      clearTimeout(timer);
+      return { ok: false, reason: (e && e.message) || String(e) };
+    }
+  }
+
+  function buildDownloadTargets(dlUrl, localBase) {
     const raw = String(dlUrl || '');
     const out = [];
     if (!raw) return out;
 
+    // ★ 第 1 位：本地 CDN（可选，调用方已测速通过才传进来）
+    const base = String(localBase || '').replace(/\/+$/, '');
+    if (base && /^https?:\/\//i.test(base)) {
+      const rel = toLocalPath(raw);
+      if (rel) {
+        out.push(base + '/' + rel);
+      }
+    }
+
     const isGithub = /^https?:\/\/(github\.com|raw\.githubusercontent\.com|objects\.githubusercontent\.com|codeload\.github\.com)\//i.test(raw);
 
     if (isGithub) {
-      // 2026-11 实测速度（577MB 整包，下载 3MB 测速）：
-      //   gh-proxy.com  935 KB/s  ← 最快
-      //   GitHub 直连    766 KB/s
-      //   ghfast.top    712 KB/s
-      //   ghproxy.net   完全无响应（已剔除）
+      // 2026-11 实测速度（577MB 整包，下载 5MB 测速）：
+      //   gh-proxy.com  9830 KB/s  ← 最快（约 1 分钟）
+      //   ghfast.top     812 KB/s  ← 约 12 分钟
+      //   GitHub 直连    不稳定
+      //   cloudflared 自有隧道 401 KB/s ← 最慢，所以只在测速达标时才用
       out.push('https://gh-proxy.com/' + raw);
       out.push('https://ghfast.top/' + raw);
-      out.push(raw);   // 官方兜底（部分网络下反而比镜像快）
+      out.push(raw);   // 官方兜底
     } else {
-      // 非 GitHub（123 网盘等）：原样 + 无镜像
       out.push(raw);
     }
 
-    // 去重
     return Array.from(new Set(out));
   }
 
@@ -416,9 +544,23 @@ async function downloadUpdateSingle(dlUrl, destDir, onProgress) {
 //   也就是说整包最快也要 10 分钟，所以：
 //     ① 优先走补丁（几十 KB，秒完成）
 //     ② 整包下载必须能检测「卡住」并快速换源，不能干等 30 分钟
-async function downloadUpdate(dlUrl, destDir, onProgress) {
-  const targets = buildDownloadTargets(dlUrl);
+async function downloadUpdate(dlUrl, destDir, onProgress, localBase) {
+  // ★ 先用 /speed 测本地 CDN 的速度，慢就跳过（避免用户卡在慢源上）
+  let useLocal = '';
+  const base = String(localBase || '').replace(/\/+$/, '');
+  if (base && /^https?:\/\//i.test(base)) {
+    if (onProgress) onProgress(0, 0, '正在检测加速服务器速度…');
+    const probe = await probeLocalSpeed(base, 10000);  // 低于 10 MB/s 就跳过（gh-proxy 实测 9.8 MB/s，比它慢就用镜像）
+    if (probe.ok) {
+      useLocal = base;
+    } else {
+      console.log('[download] 本地 CDN 跳过: ' + (probe.kbps ? Math.round(probe.kbps) + ' KB/s 太慢' : probe.reason));
+    }
+  }
+
+  const targets = buildDownloadTargets(dlUrl, useLocal);
   if (!targets.length) throw new Error('下载地址为空');
+  console.log('[download] 候选源 ' + targets.length + ' 个' + (useLocal ? '（含本地 CDN）' : ''));
 
   let lastErr = null;
   for (let i = 0; i < targets.length; i++) {
