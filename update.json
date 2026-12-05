@@ -1,15 +1,15 @@
 {
   "version": "1.9.22",
-  "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v1.9.22/机器人控制台-Setup-1.9.22.exe",
-  "downloadPage": "https://github.com/fengly-hetao/RobotConsole/releases",
+  "url": "https://4001880759.share.123pan.cn/123pan/ijXeMh-hEye3?pwd=cD58",
+  "downloadPage": "https://4001880759.share.123pan.cn/123pan/ijXeMh-hEye3?pwd=cD58",
   "extraDownloadPages": [
     {
-      "label": "GitHub Release",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases"
+      "label": "123 云盘（推荐）",
+      "url": "https://4001880759.share.123pan.cn/123pan/ijXeMh-hEye3?pwd=cD58"
     },
     {
-      "label": "123 云盘",
-      "url": "https://4001880759.share.123pan.cn/123pan/ijXeMh-hEye3?pwd=cD58"
+      "label": "GitHub Release（仅补丁）",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases"
     }
   ],
   "notes": "v1.9.22\n\n【修复】网页控制台「前往下载」点不开\n· 之前用 webview 内部消息转发，但接收端已移除，点击无反应\n· 现在直接用系统浏览器打开，100% 可用\n\n【修复】网页控制台打开的网站地址\n· 之前会打开 GitHub Releases 页面\n· 现在自动识别：跳过 GitHub 链接，优先读已发布网站\n· 都失败时打开本地网站 http://127.0.0.1:8000/\n\n【优化】左侧导航去掉图标，只保留文字\n· 界面更简洁\n\n【网页】服务端性能优化\n· 加内存缓存（按文件修改时间失效）\n· 强制 IPv4 监听，修复部分 Windows 上 IPv6 回环卡 2 秒\n\n【网页】新增功能\n· 帖子列表支持按日期筛选（今天/昨天/具体日期）\n· 支持搜索、按最新/热门/浏览排序\n· 已读/未读标记\n· 浏览次数统计\n· 公告、致谢编辑（管理员）\n· 感谢名单（B站用户 / QQ用户）\n",
