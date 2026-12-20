@@ -1,166 +1,190 @@
 {
-  "version": "1.9.23",
-  "url": "https://robotconsole.icu/downloads/1.9.23/RobotConsole-Setup-1.9.23.exe",
-  "downloadPage": "https://robotconsole.icu",
+  "version": "3.1.0.0",
+  "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/RobotConsole-Setup-3.1.0.0.exe",
+  "downloadPage": "https://github.com/fengly-hetao/RobotConsole/releases",
   "extraDownloadPages": [
     {
-      "label": "robotconsole.icu（推荐）",
+      "label": "GitHub Release（推荐）",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases"
+    },
+    {
+      "label": "robotconsole.icu",
       "url": "https://robotconsole.icu"
     },
     {
       "label": "123 云盘",
       "url": "https://4001880759.share.123pan.cn/123pan/ijXeMh-hEye3?pwd=cD58"
-    },
-    {
-      "label": "GitHub Release",
-      "url": "https://github.com/fengly-hetao/RobotConsole/releases"
     }
   ],
-  "notes": "v1.9.23\n\n【修复】更新下载\n· 新增 robotconsole.icu 固定域名下载线路\n· 国内直连快，不受 GitHub 被墙影响\n· 每条线路失败自动切换下一条\n\n【修复】网站静态资源\n· 改为 /api/static/ 前缀，绕开 Cloudflare 对 .js/.css 的拦截\n· 文件加版本后缀，避免边缘节点缓存 404\n\n【修复】网站首页\n· 去掉双层防护，直接返回主页面\n· 新增「下载最新版」按钮，直连 robotconsole.icu\n· 「前往 123 网盘」下移并标识\n\n【修复】后端\n· ADMINS_FILE 未定义 → 管理员接口 500\n· read_* 返回 None → 首次运行崩溃\n· urllib.request.unquote → 头像抓取 500\n· write_* 的 _invalidate 不可达 → 保存后不刷新\n\n【修复】前端\n· 图片/录音按钮未绑定 → 无法上传\n· state.currentPage 未定义 → 监控不刷新\n\n【新增】管理后台监控\n· CPU / 内存 / 磁盘 / 进程内存 / 线程数\n· 流量统计（入站/出站/请求数/速率）\n· 运行时长、数据目录占用\n",
+  "notes": "v3.1.0.0\n\n【新增】下载统计与自定义渠道（网页）\n· 首页 RobotConsole 下方显示累计下载次数（.exe / .apk / 补丁 分开统计）\n· 下载默认走 GitHub Release 官方地址，连不上时自动切换镜像线路\n· 管理后台新增「下载渠道」（仅群主可改）：可添加自定义 .exe / .apk 下载地址并启用\n\n【修复】更新系统（.exe）\n· 修复增量补丁拿不到的问题（补丁信息现在会正确下发到界面）\n· 修复版本号三段/四段不一致导致补丁永远匹配不上、被迫下载整包的 BUG\n· 补丁支持多线路自动切换（robotconsole.icu / GitHub 镜像 / GitHub 原地址），每条线路都校验 SHA256\n· 补丁应用后校验落盘版本，未生效会明确报错并回退整包\n· 重写自动重启：只拉起一个实例、等旧进程退出后再启动，重启后就是新版本\n· 整包升级：下载完成后自动静默安装并重启到新版（不需要手动点「立即安装」）\n\n【修复】网页\n· 修复发送图片+音频后重新打开帖子只剩文字的问题（游客反馈也能正常上传附件）\n· 公告页版本阶段说明改为：1.0.0 ~ 1.9.21 为内测版本\n\n【优化】电脑端\n· 网页控制台的 RobotConsole 站点地址固定为 https://robotconsole.icu（地址集中在 modules/site-config.js，换域名发补丁即可）\n· 消息页自动刷新 + 消息记录插件同时记录群聊和私聊\n· 点击手感 / 页面过渡 / 导航指示条等视觉优化；应用图标重画（左上角 logo 保持不变）\n· 新增 4 个内置插件：fun_extra（答案之书/笑话/谜语/帮我选）、calc_kit（计算器/进制/时间戳/Base64/随机密码）、group_tools（待办/投票）、text_tools（字数统计/反转/回文/摩斯/MD5）\n\n【优化】安卓端\n· 本地面板整体重做（新视觉 + 点击反馈 + 更顺手的导航）\n· 修复消息栏收不到消息；新增多个本地插件；应用图标重画\n· 版本 3.1.0.0，下载地址改为 GitHub Release\n\n────────────────────────────────\n\nv3.0.0.0\n\n【版本】.exe 与 .apk 统一升到 3.0.0.0\n· Windows 文件版本为四段式 3.0.0.0\n· Android versionName 3.0.0.0 / versionCode 3000000\n\n【修复】登录\n· 登录模式强制要求填昵称，已有账号的人被拦在「请填写昵称」\n  现在只有注册模式才需要昵称，登录可留空\n· 默认模式从「注册」改为「登录」\n· 昵称必填星号跟着模式显示/隐藏\n\n【修复】点击响应\n· 小于 44px 的可点元素 5 个 → 0 个\n· 按压反馈规则 4 条 → 13 条，过渡 0.15s → 0.09~0.12s\n· 加 touch-action: manipulation 消除移动端 300ms 点击延迟\n· 防重复提交、振动反馈、键盘焦点轮廓\n\n【新增】过载保护（Android）\n· 实时监控电池温度 / CPU 温度 / 内存 / 存储\n· 三档阈值：宽松 / 标准 / 严格（默认严格）\n· 注意 / 危险 / 致命三级预警，致命时先发通知再停机器人\n· 通知后等 6 秒退出，留时间让用户看到发生了什么\n· 可在设置里关闭「自动退出」，只停机器人不关应用\n\n【新增】APK 内置 QQ 机器人\n· 基于 mirai 2.16.0，可在手机上直接登录 QQ 并收发消息\n· 前台服务常驻，退出前不会被系统回收\n\n【新增】网易云音乐登录（网页 / exe / apk 三端）\n· 扫码登录、Cookie 登录，服务端验证有效后才落盘\n\n【新增】反馈系统 / DDoS 防护\n· 反馈无需注册，服务端自动建游客身份，可区分来源端\n· DDoS 防护默认关闭，1 秒窗口判定洪峰，封禁时长递增\n\n────────────────────────────────\n\nv1.9.23\n【修复】更新下载\n· 新增 robotconsole.icu 固定域名下载线路，国内直连快\n· 每条线路失败自动切换下一条\n\n【修复】网站静态资源\n· 改为 /api/static/ 前缀，绕开 Cloudflare 对 .js/.css 的拦截\n· 文件加版本后缀，避免边缘节点缓存 404\n\n【修复】网站首页\n· 去掉双层防护，直接返回主页面\n· 新增「下载最新版」按钮，直连 robotconsole.icu\n· 「前往 123 网盘」下移并标识\n\n【修复】后端\n· ADMINS_FILE 未定义 → 管理员接口 500\n· read_* 返回 None → 首次运行崩溃\n· urllib.request.unquote → 头像抓取 500\n· write_* 的 _invalidate 不可达 → 保存后不刷新\n\n【修复】前端\n· 图片/录音按钮未绑定 → 无法上传\n· state.currentPage 未定义 → 监控不刷新\n\n【新增】管理后台监控\n· CPU / 内存 / 磁盘 / 进程内存 / 线程数\n· 流量统计（入站/出站/请求数/速率）\n· 运行时长、数据目录占用\n\n────────────────────────────────\n\nv1.9.22\n【修复】网页控制台「前往下载」点不开\n· 之前用 webview 内部消息转发，但接收端已移除，点击无反应\n· 现在直接用系统浏览器打开\n\n【修复】网页控制台打开的网站地址\n· 之前会打开 GitHub Releases 页面\n· 现在自动识别：跳过 GitHub 链接，优先读已发布网站\n· 都失败时打开本地网站\n\n【优化】左侧导航去掉图标，只保留文字\n\n【网页】服务端性能优化\n· 加内存缓存（按文件修改时间失效）\n· 强制 IPv4 监听，修复部分 Windows 上 IPv6 回环卡 2 秒\n\n【网页】新增功能\n· 帖子列表支持按日期筛选（今天/昨天/具体日期）\n· 支持搜索、按最新/热门/浏览排序\n· 已读/未读标记、浏览次数统计\n· 公告、致谢编辑（管理员）\n· 感谢名单（B站用户 / QQ 用户）\n\n────────────────────────────────\n\nv1.9.21\n【优化】检查更新速度提升 10 倍\n· 之前要 11 秒（先试 api.github.com，国内超时 8 秒）\n· 现在 0.5~1.2 秒（jsdelivr 优先）\n\n【继承 1.9.20】本地 CDN 加速支持\n· 读取 local-server.json 里的自建服务器地址\n· 下载前先测速，达到 10 MB/s 才用，否则走 gh-proxy\n· 服务器不可用时自动回退，支持 HTTP Range 断点续传\n\n【累积修复】\n· 检查更新显示旧版本（镜像缓存）\n· 进度条不显示、下载完没反馈\n· 自动重启失败（单实例锁 + 中文路径）\n· 下载卡住 30 分钟 → 8 秒检测换源\n· 歌词接龙（490 首热门歌 + 1882 句热门歌词 + 群聊惯用语）\n· @ 后回复边收边发（首响 1.6s → 0.5s）\n· 真人说话模式（设置页可切换）\n· AI 发送输入框卡死、配置自动补全\n· 界面白屏（端口撞浏览器黑名单）\n\n补丁：1.9.5 ~ 1.9.20 全部提供（10.9~238 KB）\n\n────────────────────────────────\n\nv1.9.11\n【修复】界面白屏 / 所有按钮点不动\n· 根因：server.listen(0) 让系统随机分配端口，偶尔分到 6667（IRC 端口）\n· 6667 在 Chrome / Electron 的不安全端口黑名单中，被 ERR_UNSAFE_PORT 拒绝\n· 修复：维护完整的不安全端口名单，分配到时自动关闭重试，最多 12 次\n\n【继承 1.9.10】\n· @机器人聊天没反应（FEATURE_FREE_CHAT 默认开启）\n· 回复被拆成 4~6 条（改为整段收完再合并，最多 2 条）\n· 增量补丁漏文件（patcher.js 误排除 runtime，Python 插件修复全部丢失）\n\n────────────────────────────────\n\nv1.9.10\n【修复】@机器人聊天没反应\n· FEATURE_FREE_CHAT 默认值从 false 改为 true\n· config.py 增加 DEFAULT_ON 集合：free_chat / ai_chat / games / tools / welcome 默认开启\n· 关闭时不再静默：会回复「群里的自由聊天没打开…」\n\n【修复】回复被拆成 4~6 条刷屏\n· 原来每遇到一个标点就立即发一条，长回复被拆成十几条\n· 改为先收完再按标点切句、累加合并，超 420 字才开新段\n· 最多发 2 条，多条之间停顿 0.4~1 秒模拟真人\n\n实测对比：\n· 21 字：3 条 → 1 条\n· 67 字：6 条 → 1 条\n· 165 字：25 条 → 1 条\n\n【修复】增量补丁漏文件\n· patcher.js 的 EXCLUDE 里有 'runtime'，导致 Python 插件整个被排除\n· 恢复 1.9.5~1.9.9 所有 Python 插件修复\n\n────────────────────────────────\n\nv1.9.9\n【修复】机器人回复逻辑\n· 不再用昵称判断 @ 机器人，改看 QQ 号（原来写死「@天禄」，改昵称后指令全失效）\n· 修复正常聊天被当成游戏命令\n· 修复快捷指令误触（子串匹配改为整句或开头匹配）\n· 修复 @机器人发游戏命令后 AI 还追一句「这个我不会」\n\n【新增】系统监控（系统资源页）\n· CPU / RAM / DISK / GPU / NET 五项指标\n· GPU 正确识别独显（自动排除向日葵、ToDesk、AskLink 等虚拟屏）\n· 网速显示实时上传/下载速率\n\n【修复】更新提示\n· 一次点击弹两个/三个提示（重复注册监听）\n· 版本号永远显示 1.0.0（APP_INFO.version 写死）\n\n【增强】系统清理\n· 支持扫描绿色版 / 便携版软件（之前只查注册表）\n· 新增光标特效、批量改名、广告弹窗等识别，共 20 类\n· 新增「深度清理」：结束进程 → 停服务 → 调卸载程序 → 扫残留\n· 删除前自动备份到 residual-backup，可恢复\n\n────────────────────────────────\n\nv1.9.8\n【优化】更新检查\n· 镜像源重排：国内直连优先，GitHub 官方放最后兜底\n· 剔除失效源\n· 所有版本启动时自动检查更新（之前默认关闭，用户永远收不到提示）\n\n────────────────────────────────\n\nv1.9.7\n【重要】QQ 自动更新防护\nNapCat 依赖固定版本的 QQ（9.9.33），QQ 一旦自动升级注入就失效。\n· 文件只读：runtime\\qq 下 302 个核心文件设为只读\n· 目录禁写：versions\\ 目录加 ACL 拒绝写入\n· 版本基线：记录当前版本，被改动时告警\n\n【升级引导】\n· 1.9.5 及以下：启动后 8 秒自动检查，顶部弹横幅\n· 1.9.6 及以上：可在设置里手动检查\n\n────────────────────────────────\n\nv1.9.6\n【新增】\n· 消息存储位置可自定义，切换时自动迁移，重名文件改名保存，两边数据都不丢\n· 系统清理助手：扫描 360 / 鲁大师 / 某电脑管家 / 毒霸 / 2345 等 15 类软件\n· 自动保护网盘、火绒、VC++ 运行库、系统组件，一律不卸载\n· 系统文件修复：调用微软官方 sfc / DISM，不下载不替换文件\n· 入群欢迎插件：新人进群自动发玩法引导\n\n【修复】\n· 猜左右手发「左/右」不再白花钱（原来只认「正/反」）\n· 猜大小发「大/小」不再白花钱\n· 菜单补全 30 个小游戏，按价格分四档列出\n· @机器人不带内容时回复菜单，不再装死\n· 反馈不依赖反馈群，群发失败自动转私聊\n· WebUI 端口自动同步\n\n────────────────────────────────\n\nv1.9.5\n【新增】\n· 主页「AI 发送」：输入一句话，机器人以人格语气发到群里\n  可勾选单个群 / 多个群 / 全部群，支持预览后再发\n· 设置页「账号与登录」：可视化填机器人 QQ 号和密码\n  一键退出登录，清除账号、密码、配置、登录缓存\n· 命令速查：46 条命令分 4 组，可单条复制或一键复制全部发群\n· 实用工具插件：今日运势 / 天气查询 / 群友印象 / 今日一句 / 随机数\n· 插件管理页：NoneBot + NapCat 插件可视化开关\n· QQ 更新向导（5 步）\n\n【修复】\n· 代码编辑器和反馈面板打不开（HTML 少一个闭合标签导致嵌套）\n· 工具箱标签切换卡顿（改异步渲染，响应 0.3ms）\n· Monaco 编辑器尺寸塌陷\n\n【安全】\n· 移除代码中硬编码的 QQ 号和密码 MD5\n\n────────────────────────────────\n\nv1.9.4\n【新增】\n· 命令速查（46 条命令，可一键复制发群）\n· 实用工具插件：运势 / 天气 / 群友印象 / 今日一句 / 随机数\n· 插件管理页\n· QQ 更新向导（5 步）\n\n【修复】\n· 代码编辑器和反馈面板打不开\n· 工具箱标签切换卡顿\n\n────────────────────────────────\n\nv1.9.0 — 首个开源版\n【新增】\n· GitHub 更新源：设置页填仓库地址即可，自动尝试 5 个镜像\n· 多源更新回退：QQ 群文件 → GitHub/网盘\n· 独立识图 Key 配置（智谱 GLM-4V）\n· 功能开关自动初始化\n· NapCat HTTP API 自动配置\n· 运行时完整性校验、环境诊断、彻底卸载工具\n\n【修复】\n· 启动类：node_modules 缺失导致 NapCat 起不来\n· 端口类：端口被 Windows 保留导致绑定失败\n· 消息类：消息不记录、群号被转成 int 报错、消息解析为空\n· 白屏：rcedit 改动破坏渲染\n\n【安全】\n· 移除硬编码 QQ 号与密码 MD5\n· .env 改为 .env.example 模板\n\n────────────────────────────────\n\nv1.3.1\n· 内置完整 QQ 9.9.33 环境，免装 QQ、免 VPN，扫码即用\n· 修复首次安装运行时解压不完整的问题\n· NapCat 框架升级到 4.18.41\n· 自动更新优先从 QQ 群读 update.json\n\n────────────────────────────────\n\n{{NOTE}}\n· NapCat 已于 2026-11-14 停止更新并删库，本程序已本地自包含，不影响使用\n· QQ 请保持 9.9.33，别升级（新版不兼容）\n· 1.0.0 ~ 1.8.14 为内部迭代版本，未公开，当时没留记录\n{{/NOTE}}\n",
   "patch": [
     {
-      "from": "1.9.5",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
+      "from": "3.0.0.0",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-3.0.0.0-to-3.1.0.0.zip",
+      "sha256": "00a561e94fb5d8e331f85a9e3722ce6796ea39f68aaf177ea3a0b5c17449a47c",
+      "size": 639219,
       "deleted": []
     },
     {
-      "from": "1.9.6",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.7",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.8",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.9",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.10",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.11",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.12",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.13",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.14",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.15",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.16",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.17",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.18",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.19",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.20",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
-      "deleted": []
-    },
-    {
-      "from": "1.9.21",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
+      "from": "1.9.23",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.23-to-3.1.0.0.zip",
+      "sha256": "03dd120d40f72d93628870b9f5607eef4cbf8ed1e4580c1d271285a970387d6f",
+      "size": 766113,
       "deleted": []
     },
     {
       "from": "1.9.22",
-      "to": "1.9.23",
-      "url": "https://robotconsole.icu/downloads/1.9.23/patch-1.9.22-to-1.9.23.zip",
-      "size": 116571,
-      "sha256": "3a2a1486c710d7d23c9919af126b91a8d58fe013bae7c69257b5161eff2b15c1",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.22-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.21",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.21-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.20",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.20-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.19",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.19-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.18",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.18-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.17",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.17-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.16",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.16-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.15",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.15-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.14",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.14-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.13",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.13-to-3.1.0.0.zip",
+      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
+      "size": 767136,
+      "deleted": []
+    },
+    {
+      "from": "1.9.12",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.12-to-3.1.0.0.zip",
+      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
+      "size": 769775,
+      "deleted": []
+    },
+    {
+      "from": "1.9.11",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.11-to-3.1.0.0.zip",
+      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
+      "size": 769775,
+      "deleted": []
+    },
+    {
+      "from": "1.9.10",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.10-to-3.1.0.0.zip",
+      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
+      "size": 769775,
+      "deleted": []
+    },
+    {
+      "from": "1.9.9",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.9-to-3.1.0.0.zip",
+      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
+      "size": 769775,
+      "deleted": []
+    },
+    {
+      "from": "1.9.8",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.8-to-3.1.0.0.zip",
+      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
+      "size": 786566,
+      "deleted": []
+    },
+    {
+      "from": "1.9.7",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.7-to-3.1.0.0.zip",
+      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
+      "size": 786566,
+      "deleted": []
+    },
+    {
+      "from": "1.9.6",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.6-to-3.1.0.0.zip",
+      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
+      "size": 786566,
+      "deleted": []
+    },
+    {
+      "from": "1.9.5",
+      "to": "3.1.0.0",
+      "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.5-to-3.1.0.0.zip",
+      "sha256": "4b0fc843cc3cda84ee0dcda32e35220465b3f8631d822da85f4d24b337f0f9da",
+      "size": 795306,
       "deleted": []
     }
-  ]
+  ],
+  "android": {
+    "version": "3.1.0.0",
+    "versionCode": 3010000,
+    "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/RobotConsole-3.1.0.0.apk",
+    "size": 26899682,
+    "md5": "F813483373AA94ECFFC7B84801BA8A5B",
+    "note": "本地面板重做 · 修复消息栏 · 新增 12 个本地插件 · 应用图标重画"
+  }
 }
