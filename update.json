@@ -22,160 +22,160 @@
       "from": "3.0.0.0",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-3.0.0.0-to-3.1.0.0.zip",
-      "sha256": "00a561e94fb5d8e331f85a9e3722ce6796ea39f68aaf177ea3a0b5c17449a47c",
-      "size": 639219,
+      "sha256": "f6fa37f52bc5b9c72ca4beed31b8d5066b395c084a98dae4496ef56e4fbf6993",
+      "size": 637212,
       "deleted": []
     },
     {
       "from": "1.9.23",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.23-to-3.1.0.0.zip",
-      "sha256": "03dd120d40f72d93628870b9f5607eef4cbf8ed1e4580c1d271285a970387d6f",
-      "size": 766113,
+      "sha256": "ae5bc7edff4af26876f4fa066b7070ba28c5bdd680c229874bff19be481cc7ca",
+      "size": 766096,
       "deleted": []
     },
     {
       "from": "1.9.22",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.22-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.21",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.21-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.20",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.20-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.19",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.19-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.18",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.18-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.17",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.17-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.16",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.16-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.15",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.15-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.14",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.14-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.13",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.13-to-3.1.0.0.zip",
-      "sha256": "34d07f9f8fc06f314220ef11abaf94ff87dea2ebabb8a781f01942bd259e24ba",
-      "size": 767136,
+      "sha256": "a2f8f4e62856c6b8738a7a40b68ae19692fe0a0f4af14ba213aac3a8ad77b9cc",
+      "size": 767119,
       "deleted": []
     },
     {
       "from": "1.9.12",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.12-to-3.1.0.0.zip",
-      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
-      "size": 769775,
+      "sha256": "78d46d80987dcac62b6390b865bcb0d21f0258589f46970db21c12152aaab509",
+      "size": 769758,
       "deleted": []
     },
     {
       "from": "1.9.11",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.11-to-3.1.0.0.zip",
-      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
-      "size": 769775,
+      "sha256": "78d46d80987dcac62b6390b865bcb0d21f0258589f46970db21c12152aaab509",
+      "size": 769758,
       "deleted": []
     },
     {
       "from": "1.9.10",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.10-to-3.1.0.0.zip",
-      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
-      "size": 769775,
+      "sha256": "78d46d80987dcac62b6390b865bcb0d21f0258589f46970db21c12152aaab509",
+      "size": 769758,
       "deleted": []
     },
     {
       "from": "1.9.9",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.9-to-3.1.0.0.zip",
-      "sha256": "da4b8540ae28c4065dba609d469077ede512bc4797cce5561938ff5d6d6d1ecb",
-      "size": 769775,
+      "sha256": "78d46d80987dcac62b6390b865bcb0d21f0258589f46970db21c12152aaab509",
+      "size": 769758,
       "deleted": []
     },
     {
       "from": "1.9.8",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.8-to-3.1.0.0.zip",
-      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
-      "size": 786566,
+      "sha256": "c9d1f8b9c4542cf7ea57fdd51d3520c7c9a310f44c1acfb2cb2ceaab7c276cee",
+      "size": 786549,
       "deleted": []
     },
     {
       "from": "1.9.7",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.7-to-3.1.0.0.zip",
-      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
-      "size": 786566,
+      "sha256": "c9d1f8b9c4542cf7ea57fdd51d3520c7c9a310f44c1acfb2cb2ceaab7c276cee",
+      "size": 786549,
       "deleted": []
     },
     {
       "from": "1.9.6",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.6-to-3.1.0.0.zip",
-      "sha256": "042ee9c7798cba20caecd429026a801e05cfd64a8d70b0dff35bcb0b5aab0010",
-      "size": 786566,
+      "sha256": "c9d1f8b9c4542cf7ea57fdd51d3520c7c9a310f44c1acfb2cb2ceaab7c276cee",
+      "size": 786549,
       "deleted": []
     },
     {
       "from": "1.9.5",
       "to": "3.1.0.0",
       "url": "https://github.com/fengly-hetao/RobotConsole/releases/download/v3.1.0.0/patch-1.9.5-to-3.1.0.0.zip",
-      "sha256": "4b0fc843cc3cda84ee0dcda32e35220465b3f8631d822da85f4d24b337f0f9da",
-      "size": 795306,
+      "sha256": "fadcce1ec4aafc2d1c7be7edf018e7908ffe9f503b239226930284c9cd26f2ee",
+      "size": 795289,
       "deleted": []
     }
   ],
